@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>伊藤潤二</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap');
+
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+    background: url('bg.jpg') center/cover no-repeat fixed;
+    font-family:'Noto Serif KR', serif;
+  }
+
+  body::before { 
+    content:""; 
+    position:fixed; 
+    inset:0; 
+    background:rgba(0,0,0,.4); 
+    pointer-events:none; 
+  }
+
+  svg { 
+    width: 140vmin; 
+    height: 140vmin;
+    position: relative; 
+    z-index: 1;
+  }
+
+  /* 회전 중심 고정 */
+  .spin { 
+    animation: spin 200s linear infinite; 
+    transform-origin: center center; 
+  }
+  @keyframes spin { 
+    from { transform: rotate(0deg);} 
+    to { transform: rotate(360deg);} 
+  }
+
+  .glyph { 
+    fill:#fff; 
+    font-family:'Noto Serif KR',serif; 
+    dominant-baseline:middle; 
+    text-anchor:middle; 
+  }
+
+  /* --- 뒤로가기 버튼 (Ito Junji 스타일) --- */
+  .ito-back {
+    position: fixed; left: 20px; top: 20px; z-index: 3;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 18px;
+    color: #f7f7f7;
+    background: linear-gradient(180deg, rgba(0,0,0,.88), rgba(0,0,0,.66));
+    border: 1px solid #eaeaea;
+    border-radius: 0;
+    letter-spacing: .04em;
+    font-weight: 700;
+    font-size: 16px;
+    font-family:'Noto Serif KR', serif;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    text-shadow: 0 0 0 #ffffff, 0 0 8px rgba(0,0,0,.6);
+    box-shadow: inset 0 0 0 1px #000, 0 6px 14px rgba(0,0,0,.45);
+    backdrop-filter: blur(.5px);
+    transition: border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+  }
+
+  .ito-back::before {
+    content:"";
+    position:absolute; inset:-2px;
+    border-radius: 0;
+    background:
+      repeating-linear-gradient( 0deg, rgba(255,255,255,.03) 0 2px, transparent 2px 4px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 3px, transparent 3px 6px);
+    mix-blend-mode: overlay;
+    pointer-events:none;
+    mask: radial-gradient(140% 140% at 10% 0%, #000 60%, transparent 70%);
+  }
+
+  .ito-back::after {
+    content:"";
+    position:absolute; inset:-4px;
+    border-radius: 0;
+    box-shadow: 0 0 0 rgba(150,0,0,0);
+    transition: box-shadow .2s ease, opacity .2s ease;
+    pointer-events:none;
+  }
+
+  .ito-back:hover {
+    border-color:#ffffff;
+    box-shadow: 0 8px 18px rgba(0,0,0,.5), inset 0 0 0 1px #000;
+    transform: translateY(-1px);
+  }
+
+  .ito-back:hover::after {
+    box-shadow: 0 0 16px rgba(180,0,0,.22), inset 0 0 8px rgba(120,0,0,.12);
+  }
+
+  .ito-back:active { transform: translateY(0); }
+
+  .ico {
+    width: 18px; height: 18px; display:inline-block;
+  }
+
+  .ico svg {
+    width:100%; height:100%;
+    stroke:#f0f0f0; stroke-width:2.2; fill:none; 
+    stroke-linecap:round; stroke-linejoin:round;
+  }
+
+  @media (max-width: 768px){
+    .ito-back { 
+      left: 14px; top: 14px; 
+      padding: 11px 16px; 
+      font-size:15px; 
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- 🔙 뒤로가기 버튼 -->
+  <button id="itoBack" class="ito-back" type="button" aria-label="뒤로가기">
+    <span class="ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path d="M15 6l-6 6 6 6"/>
+        <path d="M15 12H4"/>
+      </svg>
+    </span>
+    뒤로가기
+  </button>
+
+  <!-- 회전하는 텍스트 나선 -->
+  <svg viewBox="0 0 1000 1000" aria-label="나선형 타이핑 텍스트">
+    <g id="spiralLayer" class="spin"></g>
+  </svg>
+
+<script>
+/* 🔒 뒤로가기: 무조건 창 닫기 */
+document.getElementById('itoBack').addEventListener('click', () => {
+  window.close();
+});
+
+/* Spiral typing effect */
+const RAW = `이토 준지는 이름만으로도 강렬한 이미지를 불러일으키는 작가다. 그의 작품은 단순한 공포 만화를 넘어, 독자들이 한 번 보면 쉽게 잊을 수 없는 세계관과 미학을 지닌다. 그의 작품이 특별한 이유는 독창적인 그림체와 소름 끼치는 서사에서 비롯된다. 인물들의 표정 하나, 머리카락 한 올까지도 집요하게 그려낸 디테일은 보는 이로 하여금 불안감을 증폭시키고, 익숙한 일상에 스며든 기괴한 상상력은 현실과 악몽의 경계를 허문다. 그의 그림체는 대체로 창백한 얼굴과 과장된 눈동자, 섬세한 명암 표현을 특징으로 한다. 깨끗하게 정돈된 선과 과감한 흑백 대비는 인물들의 미모를 돋보이게 하는 동시에, 그 미모 속에 도사린 공포를 극대화한다. 수많은 대표작 중에서 토미에와 사거리의 미소년은 이를 잘 보여준다. 두 작품 속 캐릭터는 각각 아름답고 매혹적이지만, 동시에 섬뜩한 기운을 풍긴다. 이런 매력 때문에 이토 준지의 캐릭터는 팬들뿐 아니라 대중에게도 널리 소비되었다. 실제로 한때는 토미에를 재현하는 틱톡 챌린지가 유행하기도 했다. 단순한 메이크업 코스프레가 아니라, 극 중 인물의 기괴한 서사와 특성을 함께 담아내려는 시도가 이어졌다는 점에서 그의 작품이 가진 독특한 힘을 확인할 수 있다. 이토 준지의 영향력은 만화계에만 국한되지 않는다. 최근 K-팝 보이그룹 제로베이스원의 싱글 Doctor Doctor 앨범 커버를 직접 디자인하며 많은 이들을 놀라게 했다. 이토 준지와 K-팝의 조합은 전혀 예상치 못한 것이었지만, 결과적으로 그의 세계관이 얼마나 유연하게 확장될 수 있는지를 보여주는 사례였다. 매니아층을 넘어 일반 대중, 나아가 아트 디렉터들까지 사로잡는 힘이 있다는 방증이기도 하다. 흥미로운 점은 ‘이토 준지’라는 이름 자체가 이미 하나의 상징어처럼 기능한다는 것이다. 사람들은 어떤 그림이나 영상에서 불길한 아름다움, 기묘한 공포, 혹은 기괴하게 매혹적인 분위기를 느끼면 자연스럽게 “이토 준지 느낌 난다”라고 말한다. 이는 곧 그의 이름이 특정한 미학과 정서를 지칭하는 고유명사로 자리 잡았음을 의미한다. 다시 말해, 이토 준지를 아는 이라면 누구나 그 이름만 들어도 떠올릴 수 있는 이미지와 정서가 있다는 것이다. 이는 단순히 만화가의 영역을 넘어, 문화 속에서 하나의 코드처럼 작동하는 드문 영향력이라 할 수 있다. 이토 준지는 단순한 공포 만화가가 아니다. 그는 미와 기괴함, 매혹과 불안을 동시에 그려내며 대중문화 전반에 영감을 주는 창작자다. 그의 작품은 보는 이를 불편하게 만들면서도 이상하게 끌어당기며, 그 불편함 속에서 새로운 아름다움의 가능성을 열어 보인다. 그리고 그의 이름 석 자는 이제 그 자체로 하나의 장르, 하나의 감각을 뜻하는 언어가 되었다.`;
+
+const svgNS = 'http://www.w3.org/2000/svg';
+const layer = document.getElementById('spiralLayer');
+const cx = 420, cy = 580; // 중심 이동
+let a = 8, b = 4;
+let fontMin = 8, fontMax = 28;
+let rMax = 470;
+let tracking = 1;
+let theta = 0;
+let r = a;
+const chars = [...RAW];
+let i = 0;
+const typingSpeed = 15;
+
+function typeSpiral(){
+  if(i >= chars.length) return;
+
+  const t = Math.min(1, (r - a) / (rMax - a));
+  const fontSize = fontMin + (fontMax - fontMin) * t;
+  const widthFactor = /[\s.,·…!?:;"'()]/.test(chars[i]) ? 0.4 : 0.75;
+  const charWidth = fontSize * widthFactor + tracking;
+  const dTheta = charWidth / Math.max(r, 1);
+
+  const x = cx + r * Math.cos(theta);
+  const y = cy + r * Math.sin(theta);
+  const angleDeg = (theta * 180 / Math.PI) + 90;
+
+  const tEl = document.createElementNS(svgNS, 'text');
+  tEl.setAttribute('class', 'glyph');
+  tEl.setAttribute('font-size', fontSize.toFixed(2));
+  tEl.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${angleDeg.toFixed(2)})`);
+  tEl.textContent = chars[i];
+  layer.appendChild(tEl);
+
+  theta += dTheta;
+  r = a + b * theta;
+  i++;
+  if (r < rMax) setTimeout(typeSpiral, typingSpeed);
+}
+
+typeSpiral();
+</script>
+</body>
+</html>
+
